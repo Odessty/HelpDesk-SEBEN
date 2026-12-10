@@ -1,0 +1,23 @@
+vendor/
+.env
+.DS_Store
+*.log
+
+# IDEs and editors
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+
+# Cache directories
+.cache/
+cache/
+**/.phpunit.cache/
