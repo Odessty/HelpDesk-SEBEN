@@ -1,0 +1,512 @@
+[
+  {
+    "codigo_ticket": "TK-2026-0001",
+    "codigo_activo": "ACT-LAB01-001",
+    "titulo": "Laptop no inicia el sistema operativo",
+    "descripcion": "El equipo muestra un error de disco durante el arranque.",
+    "prioridad": "Alta",
+    "estado": "Resuelto",
+    "reportado_por": "usuario@espeu.edu.ec",
+    "tecnico_asignado": "tec1@espeu.edu.ec",
+    "fecha_creacion": {
+      "$date": "2026-02-02T08:30:00.000Z"
+    },
+    "fecha_limite_sla": {
+      "$date": "2026-02-02T12:30:00.000Z"
+    },
+    "sla_horas": 4,
+    "comentarios": [
+      {
+        "autor": "usuario@espeu.edu.ec",
+        "rol": "usuario_final",
+        "mensaje": "El equipo no completa el inicio y muestra pantalla negra.",
+        "fecha": "2026-02-02T08:35:00.000Z"
+      },
+      {
+        "autor": "tec1@espeu.edu.ec",
+        "rol": "admin_tecnico",
+        "mensaje": "Se reemplazo el disco y se reinstalo el sistema operativo.",
+        "fecha": "2026-02-02T11:50:00.000Z"
+      }
+    ],
+    "actualizado_en": {
+      "$date": "2026-02-02T11:55:00.000Z"
+    }
+  },
+  {
+    "codigo_ticket": "TK-2026-0002",
+    "codigo_activo": "ACT-LAB01-004",
+    "titulo": "Proyector sin imagen",
+    "descripcion": "El proyector enciende pero no proyecta contenido.",
+    "prioridad": "Media",
+    "estado": "Cerrado",
+    "reportado_por": "usuario@espeu.edu.ec",
+    "tecnico_asignado": "tec2@espeu.edu.ec",
+    "fecha_creacion": {
+      "$date": "2026-03-10T10:15:00.000Z"
+    },
+    "fecha_limite_sla": {
+      "$date": "2026-03-11T10:15:00.000Z"
+    },
+    "sla_horas": 24,
+    "comentarios": [
+      {
+        "autor": "usuario@espeu.edu.ec",
+        "rol": "usuario_final",
+        "mensaje": "La lampara enciende pero la pantalla permanece azul.",
+        "fecha": "2026-03-10T10:20:00.000Z"
+      },
+      {
+        "autor": "tec2@espeu.edu.ec",
+        "rol": "admin_tecnico",
+        "mensaje": "Se corrigio el puerto HDMI y se verifico la imagen.",
+        "fecha": "2026-03-10T16:40:00.000Z"
+      }
+    ],
+    "actualizado_en": {
+      "$date": "2026-03-11T09:10:00.000Z"
+    }
+  },
+  {
+    "codigo_ticket": "TK-2026-0003",
+    "codigo_activo": "ACT-LAB01-008",
+    "titulo": "Intermitencia en la red del laboratorio",
+    "descripcion": "Varios equipos pierden conexion durante periodos cortos.",
+    "prioridad": "Critica",
+    "estado": "Resuelto",
+    "reportado_por": "usuario@espeu.edu.ec",
+    "tecnico_asignado": "admin@espeu.edu.ec",
+    "fecha_creacion": {
+      "$date": "2026-04-18T14:00:00.000Z"
+    },
+    "fecha_limite_sla": {
+      "$date": "2026-04-19T02:00:00.000Z"
+    },
+    "sla_horas": 12,
+    "comentarios": [
+      {
+        "autor": "usuario@espeu.edu.ec",
+        "rol": "usuario_final",
+        "mensaje": "La conexion falla aproximadamente cada diez minutos.",
+        "fecha": "2026-04-18T14:05:00.000Z"
+      },
+      {
+        "autor": "admin@espeu.edu.ec",
+        "rol": "admin_tecnico",
+        "mensaje": "Se reemplazo el puerto defectuoso y se monitoreo el switch.",
+        "fecha": "2026-04-18T19:25:00.000Z"
+      }
+    ],
+    "actualizado_en": {
+      "$date": "2026-04-18T20:10:00.000Z"
+    }
+  },
+  {
+    "codigo_ticket": "TK-2026-0004",
+    "codigo_activo": "ACT-LAB01-006",
+    "titulo": "Impresora bloqueada por atasco",
+    "descripcion": "La impresora informa atasco de papel en la bandeja principal.",
+    "prioridad": "Alta",
+    "estado": "Cerrado",
+    "reportado_por": "usuario@espeu.edu.ec",
+    "tecnico_asignado": "tec1@espeu.edu.ec",
+    "fecha_creacion": {
+      "$date": "2026-05-23T09:20:00.000Z"
+    },
+    "fecha_limite_sla": {
+      "$date": "2026-05-23T11:20:00.000Z"
+    },
+    "sla_horas": 2,
+    "comentarios": [
+      {
+        "autor": "usuario@espeu.edu.ec",
+        "rol": "usuario_final",
+        "mensaje": "El papel queda atorado al ingresar a la impresora.",
+        "fecha": "2026-05-23T09:22:00.000Z"
+      },
+      {
+        "autor": "tec1@espeu.edu.ec",
+        "rol": "admin_tecnico",
+        "mensaje": "Se retiro el papel atorado y se realizo una impresion de prueba.",
+        "fecha": "2026-05-23T10:35:00.000Z"
+      }
+    ],
+    "actualizado_en": {
+      "$date": "2026-05-23T10:45:00.000Z"
+    }
+  },
+  {
+    "codigo_ticket": "TK-2026-0005",
+    "codigo_activo": "ACT-LAB01-003",
+    "titulo": "Bateria de laptop no carga",
+    "descripcion": "La bateria permanece al 0% aunque el cargador esta conectado.",
+    "prioridad": "Media",
+    "estado": "Resuelto",
+    "reportado_por": "usuario@espeu.edu.ec",
+    "tecnico_asignado": "tec2@espeu.edu.ec",
+    "fecha_creacion": {
+      "$date": "2026-06-12T11:45:00.000Z"
+    },
+    "fecha_limite_sla": {
+      "$date": "2026-06-12T15:45:00.000Z"
+    },
+    "sla_horas": 4,
+    "comentarios": [
+      {
+        "autor": "usuario@espeu.edu.ec",
+        "rol": "usuario_final",
+        "mensaje": "El cargador funciona con otro equipo.",
+        "fecha": "2026-06-12T11:48:00.000Z"
+      },
+      {
+        "autor": "tec2@espeu.edu.ec",
+        "rol": "admin_tecnico",
+        "mensaje": "Se cambio el adaptador de corriente y se recalibro la bateria.",
+        "fecha": "2026-06-12T14:20:00.000Z"
+      }
+    ],
+    "actualizado_en": {
+      "$date": "2026-06-12T14:30:00.000Z"
+    }
+  },
+  {
+    "codigo_ticket": "TK-2026-0006",
+    "codigo_activo": "ACT-LAB01-010",
+    "titulo": "Servidor lento durante respaldos",
+    "descripcion": "El acceso al servidor aumenta el tiempo de respuesta durante los respaldos.",
+    "prioridad": "Alta",
+    "estado": "Cerrado",
+    "reportado_por": "usuario@espeu.edu.ec",
+    "tecnico_asignado": "admin@espeu.edu.ec",
+    "fecha_creacion": {
+      "$date": "2026-07-08T15:10:00.000Z"
+    },
+    "fecha_limite_sla": {
+      "$date": "2026-07-09T15:10:00.000Z"
+    },
+    "sla_horas": 24,
+    "comentarios": [
+      {
+        "autor": "usuario@espeu.edu.ec",
+        "rol": "usuario_final",
+        "mensaje": "Los servicios responden con retraso entre las 22:00 y 23:00.",
+        "fecha": "2026-07-08T15:15:00.000Z"
+      },
+      {
+        "autor": "admin@espeu.edu.ec",
+        "rol": "admin_tecnico",
+        "mensaje": "Se ajusto la ventana de respaldo y se optimizo el uso de disco.",
+        "fecha": "2026-07-09T11:30:00.000Z"
+      }
+    ],
+    "actualizado_en": {
+      "$date": "2026-07-09T12:05:00.000Z"
+    }
+  },
+  {
+    "codigo_ticket": "TK-2026-0007",
+    "codigo_activo": "ACT-LAB01-011",
+    "titulo": "Pantalla tactil descalibrada",
+    "descripcion": "La pantalla responde con desplazamiento en las coordenadas tactiles.",
+    "prioridad": "Media",
+    "estado": "Resuelto",
+    "reportado_por": "usuario@espeu.edu.ec",
+    "tecnico_asignado": "tec1@espeu.edu.ec",
+    "fecha_creacion": {
+      "$date": "2026-08-21T08:50:00.000Z"
+    },
+    "fecha_limite_sla": {
+      "$date": "2026-08-21T20:50:00.000Z"
+    },
+    "sla_horas": 12,
+    "comentarios": [
+      {
+        "autor": "usuario@espeu.edu.ec",
+        "rol": "usuario_final",
+        "mensaje": "El puntero aparece separado de la posicion tocada.",
+        "fecha": "2026-08-21T08:55:00.000Z"
+      },
+      {
+        "autor": "tec1@espeu.edu.ec",
+        "rol": "admin_tecnico",
+        "mensaje": "Se recalibro el panel tactil y se verifico con varias aplicaciones.",
+        "fecha": "2026-08-21T13:20:00.000Z"
+      }
+    ],
+    "actualizado_en": {
+      "$date": "2026-08-21T13:35:00.000Z"
+    }
+  },
+  {
+    "codigo_ticket": "TK-2026-0008",
+    "codigo_activo": "ACT-LAB01-007",
+    "titulo": "Impresora de biblioteca no imprime",
+    "descripcion": "La impresora conserva trabajos en cola y no entrega impresiones.",
+    "prioridad": "Alta",
+    "estado": "Cerrado",
+    "reportado_por": "usuario@espeu.edu.ec",
+    "tecnico_asignado": "tec2@espeu.edu.ec",
+    "fecha_creacion": {
+      "$date": "2026-09-14T13:25:00.000Z"
+    },
+    "fecha_limite_sla": {
+      "$date": "2026-09-14T17:25:00.000Z"
+    },
+    "sla_horas": 4,
+    "comentarios": [
+      {
+        "autor": "usuario@espeu.edu.ec",
+        "rol": "usuario_final",
+        "mensaje": "Los trabajos aparecen como pendientes desde esta manana.",
+        "fecha": "2026-09-14T13:28:00.000Z"
+      },
+      {
+        "autor": "tec2@espeu.edu.ec",
+        "rol": "admin_tecnico",
+        "mensaje": "Se reinicio el servicio de impresion y se limpio la cola.",
+        "fecha": "2026-09-14T16:15:00.000Z"
+      }
+    ],
+    "actualizado_en": {
+      "$date": "2026-09-14T16:25:00.000Z"
+    }
+  },
+  {
+    "codigo_ticket": "TK-2026-0009",
+    "codigo_activo": "ACT-LAB01-009",
+    "titulo": "Puerto de red sin enlace",
+    "descripcion": "Un equipo conectado al switch no obtiene enlace de red.",
+    "prioridad": "Critica",
+    "estado": "Resuelto",
+    "reportado_por": "usuario@espeu.edu.ec",
+    "tecnico_asignado": "admin@espeu.edu.ec",
+    "fecha_creacion": {
+      "$date": "2026-10-05T16:40:00.000Z"
+    },
+    "fecha_limite_sla": {
+      "$date": "2026-10-06T16:40:00.000Z"
+    },
+    "sla_horas": 24,
+    "comentarios": [
+      {
+        "autor": "usuario@espeu.edu.ec",
+        "rol": "usuario_final",
+        "mensaje": "El equipo indica cable desconectado.",
+        "fecha": "2026-10-05T16:43:00.000Z"
+      },
+      {
+        "autor": "admin@espeu.edu.ec",
+        "rol": "admin_tecnico",
+        "mensaje": "Se cambio el cable y se habilito nuevamente el puerto.",
+        "fecha": "2026-10-05T18:10:00.000Z"
+      }
+    ],
+    "actualizado_en": {
+      "$date": "2026-10-05T18:20:00.000Z"
+    }
+  },
+  {
+    "codigo_ticket": "TK-2026-0010",
+    "codigo_activo": "ACT-LAB01-002",
+    "titulo": "Actualizacion bloquea la sesion",
+    "descripcion": "La laptop reinicia continuamente despues de aplicar una actualizacion.",
+    "prioridad": "Alta",
+    "estado": "Cerrado",
+    "reportado_por": "usuario@espeu.edu.ec",
+    "tecnico_asignado": "tec1@espeu.edu.ec",
+    "fecha_creacion": {
+      "$date": "2026-11-11T10:05:00.000Z"
+    },
+    "fecha_limite_sla": {
+      "$date": "2026-11-11T12:05:00.000Z"
+    },
+    "sla_horas": 2,
+    "comentarios": [
+      {
+        "autor": "usuario@espeu.edu.ec",
+        "rol": "usuario_final",
+        "mensaje": "El equipo reinicia antes de mostrar la pantalla de acceso.",
+        "fecha": "2026-11-11T10:08:00.000Z"
+      },
+      {
+        "autor": "tec1@espeu.edu.ec",
+        "rol": "admin_tecnico",
+        "mensaje": "Se retiro la actualizacion defectuosa y se restauro el sistema.",
+        "fecha": "2026-11-11T11:25:00.000Z"
+      }
+    ],
+    "actualizado_en": {
+      "$date": "2026-11-11T11:35:00.000Z"
+    }
+  },
+  {
+    "codigo_ticket": "TK-2026-0011",
+    "codigo_activo": "ACT-LAB01-012",
+    "titulo": "Escaner no reconoce documentos",
+    "descripcion": "El escaner se conecta, pero la aplicacion no detecta documentos.",
+    "prioridad": "Media",
+    "estado": "Resuelto",
+    "reportado_por": "usuario@espeu.edu.ec",
+    "tecnico_asignado": "tec2@espeu.edu.ec",
+    "fecha_creacion": {
+      "$date": "2026-12-01T09:15:00.000Z"
+    },
+    "fecha_limite_sla": {
+      "$date": "2026-12-01T13:15:00.000Z"
+    },
+    "sla_horas": 4,
+    "comentarios": [
+      {
+        "autor": "usuario@espeu.edu.ec",
+        "rol": "usuario_final",
+        "mensaje": "El escaner aparece conectado pero no inicia la captura.",
+        "fecha": "2026-12-01T09:18:00.000Z"
+      },
+      {
+        "autor": "tec2@espeu.edu.ec",
+        "rol": "admin_tecnico",
+        "mensaje": "Se reinstalo el controlador y se verifico el escaneo.",
+        "fecha": "2026-12-01T11:40:00.000Z"
+      }
+    ],
+    "actualizado_en": {
+      "$date": "2026-12-01T11:50:00.000Z"
+    }
+  },
+  {
+    "codigo_ticket": "TK-2026-0012",
+    "codigo_activo": "ACT-LAB01-005",
+    "titulo": "Proyector presenta manchas en la imagen",
+    "descripcion": "La imagen tiene manchas oscuras y pierde contraste.",
+    "prioridad": "Alta",
+    "estado": "En Proceso",
+    "reportado_por": "usuario@espeu.edu.ec",
+    "tecnico_asignado": "admin@espeu.edu.ec",
+    "fecha_creacion": {
+      "$date": "2026-12-08T08:30:00.000Z"
+    },
+    "fecha_limite_sla": {
+      "$date": "2026-12-08T10:30:00.000Z"
+    },
+    "sla_horas": 2,
+    "comentarios": [
+      {
+        "autor": "usuario@espeu.edu.ec",
+        "rol": "usuario_final",
+        "mensaje": "Las manchas aparecen en cualquier fuente conectada.",
+        "fecha": "2026-12-08T08:35:00.000Z"
+      },
+      {
+        "autor": "admin@espeu.edu.ec",
+        "rol": "admin_tecnico",
+        "mensaje": "Se solicito revision del panel optico y limpieza interna.",
+        "fecha": "2026-12-09T09:10:00.000Z"
+      }
+    ],
+    "actualizado_en": {
+      "$date": "2026-12-09T09:10:00.000Z"
+    }
+  },
+  {
+    "codigo_ticket": "TK-2026-0013",
+    "codigo_activo": "ACT-LAB01-006",
+    "titulo": "Impresora pierde conexion Wi-Fi",
+    "descripcion": "La impresora se desconecta de la red despues de reiniciar.",
+    "prioridad": "Media",
+    "estado": "Abierto",
+    "reportado_por": "usuario@espeu.edu.ec",
+    "tecnico_asignado": null,
+    "fecha_creacion": {
+      "$date": "2026-12-09T17:30:00.000Z"
+    },
+    "fecha_limite_sla": {
+      "$date": "2026-12-10T17:30:00.000Z"
+    },
+    "sla_horas": 24,
+    "comentarios": [
+      {
+        "autor": "usuario@espeu.edu.ec",
+        "rol": "usuario_final",
+        "mensaje": "La impresora aparece fuera de linea cada manana.",
+        "fecha": "2026-12-09T17:35:00.000Z"
+      },
+      {
+        "autor": "admin@espeu.edu.ec",
+        "rol": "admin_tecnico",
+        "mensaje": "Ticket pendiente de asignacion para revisar la configuracion de red.",
+        "fecha": "2026-12-10T08:15:00.000Z"
+      }
+    ],
+    "actualizado_en": {
+      "$date": "2026-12-10T08:15:00.000Z"
+    }
+  },
+  {
+    "codigo_ticket": "TK-2026-0014",
+    "codigo_activo": "ACT-LAB01-009",
+    "titulo": "Falla intermitente en puerto de acceso",
+    "descripcion": "El puerto del switch pierde enlace durante cargas altas.",
+    "prioridad": "Alta",
+    "estado": "En Proceso",
+    "reportado_por": "usuario@espeu.edu.ec",
+    "tecnico_asignado": "tec1@espeu.edu.ec",
+    "fecha_creacion": {
+      "$date": "2026-12-10T12:00:00.000Z"
+    },
+    "fecha_limite_sla": {
+      "$date": "2026-12-11T00:00:00.000Z"
+    },
+    "sla_horas": 12,
+    "comentarios": [
+      {
+        "autor": "usuario@espeu.edu.ec",
+        "rol": "usuario_final",
+        "mensaje": "La conexion falla al transferir archivos grandes.",
+        "fecha": "2026-12-10T12:05:00.000Z"
+      },
+      {
+        "autor": "tec1@espeu.edu.ec",
+        "rol": "admin_tecnico",
+        "mensaje": "Se esta monitoreando el puerto y se revisara la configuracion.",
+        "fecha": "2026-12-10T13:20:00.000Z"
+      }
+    ],
+    "actualizado_en": {
+      "$date": "2026-12-10T13:20:00.000Z"
+    }
+  },
+  {
+    "codigo_ticket": "TK-2026-0015",
+    "codigo_activo": "ACT-LAB01-001",
+    "titulo": "Teclado presenta teclas sin respuesta",
+    "descripcion": "Varias teclas dejan de responder despues de iniciar sesion.",
+    "prioridad": "Baja",
+    "estado": "Resuelto",
+    "reportado_por": "usuario@espeu.edu.ec",
+    "tecnico_asignado": "tec2@espeu.edu.ec",
+    "fecha_creacion": {
+      "$date": "2026-12-10T14:30:00.000Z"
+    },
+    "fecha_limite_sla": {
+      "$date": "2026-12-10T16:30:00.000Z"
+    },
+    "sla_horas": 2,
+    "comentarios": [
+      {
+        "autor": "usuario@espeu.edu.ec",
+        "rol": "usuario_final",
+        "mensaje": "Las teclas A, S y D no responden de manera intermitente.",
+        "fecha": "2026-12-10T14:35:00.000Z"
+      },
+      {
+        "autor": "tec2@espeu.edu.ec",
+        "rol": "admin_tecnico",
+        "mensaje": "Se reemplazo el teclado y se verifico el funcionamiento.",
+        "fecha": "2026-12-10T15:30:00.000Z"
+      }
+    ],
+    "actualizado_en": {
+      "$date": "2026-12-10T15:30:00.000Z"
+    }
+  }
+]
