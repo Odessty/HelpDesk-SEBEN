@@ -17,7 +17,21 @@ composer install
 composer start
 ```
 
-La aplicacion queda disponible en `http://localhost:8000`.
+La aplicacion queda disponible en `http://localhost:8000`. El enrutador del
+servidor de desarrollo expone las páginas de `public/` y los endpoints de
+`api/` sin publicar el resto del código del proyecto.
+
+Configura `MONGODB_URI`, `MONGODB_DB` y un `JWT_SECRET` aleatorio en `.env`.
+No compartas ni subas ese archivo. Para cargar datos de demostración, revisa
+primero que `MONGODB_URI` apunte a una base de pruebas y ejecuta:
+
+```bash
+php seed/seeder.php
+```
+
+El seeder es repetible, pero inserta/modifica documentos de ejemplo. Las cuentas
+de prueba se describen en `seed/seeder.php`; cambia sus contraseñas antes de
+usar un entorno compartido.
 
 ## Contratos JSON y nombres definitivos de campos
 
@@ -65,13 +79,15 @@ documentacion, modelos ni consultas.
 | `tecnico_asignado` | usuario_id o `null` |
 | `fecha_creacion` | ISO-8601 o UTCDateTime |
 | `fecha_limite_sla` | ISO-8601 o UTCDateTime |
-| `sla_horas` | `2`, `4`, `12` o `24` |
+| `sla_horas` | `2` (Crítica), `4` (Alta), `12` (Media) o `24` (Baja) |
 | `comentarios` | array de objetos `{ "autor": "...", "rol": "...", "mensaje": "...", "fecha": "..." }` |
 | `actualizado_en` | ISO-8601 o UTCDateTime |
+| `fecha_resolucion` | ISO-8601 o UTCDateTime; se establece al resolver/cerrar |
 
 ### Formato de respuestas
 
-Todas las respuestas de API usan `application/json`.
+Las respuestas de API usan `application/json`, excepto la descarga del acta,
+que usa `application/pdf`.
 
 ```json
 {
@@ -105,9 +121,32 @@ El campo `errors` se omite cuando no existen detalles adicionales.
 | `POST` | `/api/tickets/index.php` | Crear ticket |
 | `PATCH` | `/api/tickets/index.php` | Actualizar ticket |
 | `DELETE` | `/api/tickets/index.php` | Eliminar ticket |
-| `POST` | `/api/tickets/comentarios.php` | Agregar comentario |
+| `GET`, `POST` | `/api/tickets/comentarios.php?id=...` | Consultar o agregar comentarios |
 | `GET` | `/api/tickets/acta_pdf.php?id=...` | Obtener acta PDF |
 | `GET` | `/api/dashboard/metricas.php` | Obtener metricas |
+
+Las cuentas con rol `usuario_final` solo consultan y descargan sus propios
+tickets; el rol `admin_tecnico` puede gestionar todos los tickets y ver el
+dashboard. Los comentarios se agregan con `POST /api/tickets/comentarios.php?id=<id>`
+y el cuerpo JSON `{"mensaje":"..."}`. Para cambiar el estado, un técnico usa
+`PATCH /api/tickets/index.php?id=<id>` con `{"estado":"En Proceso"}`. También
+puede actualizar la prioridad, el técnico asignado, el título y la descripción.
+
+La colección de solicitudes de Postman está en
+[`postman/HelpDesk-SEBEN.postman_collection.json`](postman/HelpDesk-SEBEN.postman_collection.json).
+Importa la colección y configura `baseUrl` como `http://localhost:8000` antes
+de ejecutar las solicitudes; la petición de inicio de sesión guarda el token
+para las demás.
+
+## Validación local
+
+Las pruebas independientes del cálculo de SLA y la validación de ObjectId se
+ejecutan con:
+
+```bash
+php tests/sla_calculator_test.php
+php tests/mongo_id_validator_test.php
+```
 
 ## Ramas de trabajo
 

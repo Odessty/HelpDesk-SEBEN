@@ -1,0 +1,146 @@
+[
+  {
+    "codigo_activo": "ACT-LAB01-001",
+    "nombre": "Laptop Administrativa 01",
+    "tipo": "laptop",
+    "marca_modelo": "Dell Latitude 5440",
+    "ubicacion": "Laboratorio 01",
+    "estado": "operativo",
+    "qr_payload": "ACT-LAB01-001",
+    "creado_en": {
+      "$date": "2026-01-08T10:00:00.000Z"
+    }
+  },
+  {
+    "codigo_activo": "ACT-LAB01-002",
+    "nombre": "Laptop Administrativa 02",
+    "tipo": "laptop",
+    "marca_modelo": "HP ProBook 440 G10",
+    "ubicacion": "Laboratorio 01",
+    "estado": "operativo",
+    "qr_payload": "ACT-LAB01-002",
+    "creado_en": {
+      "$date": "2026-01-08T10:05:00.000Z"
+    }
+  },
+  {
+    "codigo_activo": "ACT-LAB01-003",
+    "nombre": "Laptop Docencia 01",
+    "tipo": "laptop",
+    "marca_modelo": "Lenovo ThinkPad E14",
+    "ubicacion": "Aula 201",
+    "estado": "en_mantenimiento",
+    "qr_payload": "ACT-LAB01-003",
+    "creado_en": {
+      "$date": "2026-01-10T09:30:00.000Z"
+    }
+  },
+  {
+    "codigo_activo": "ACT-LAB01-004",
+    "nombre": "Proyector Sala Multimedia",
+    "tipo": "proyector",
+    "marca_modelo": "Epson PowerLite 225U",
+    "ubicacion": "Sala Multimedia",
+    "estado": "operativo",
+    "qr_payload": "ACT-LAB01-004",
+    "creado_en": {
+      "$date": "2026-01-12T11:15:00.000Z"
+    }
+  },
+  {
+    "codigo_activo": "ACT-LAB01-005",
+    "nombre": "Proyector Aula 305",
+    "tipo": "proyector",
+    "marca_modelo": "BenQ MH560",
+    "ubicacion": "Aula 305",
+    "estado": "fuera_de_servicio",
+    "qr_payload": "ACT-LAB01-005",
+    "creado_en": {
+      "$date": "2026-01-15T14:20:00.000Z"
+    }
+  },
+  {
+    "codigo_activo": "ACT-LAB01-006",
+    "nombre": "Impresora Administrativa",
+    "tipo": "impresora",
+    "marca_modelo": "HP LaserJet Pro M404dn",
+    "ubicacion": "Administracion",
+    "estado": "operativo",
+    "qr_payload": "ACT-LAB01-006",
+    "creado_en": {
+      "$date": "2026-01-20T08:45:00.000Z"
+    }
+  },
+  {
+    "codigo_activo": "ACT-LAB01-007",
+    "nombre": "Impresora Biblioteca",
+    "tipo": "impresora",
+    "marca_modelo": "Brother HL-L2350DW",
+    "ubicacion": "Biblioteca",
+    "estado": "en_mantenimiento",
+    "qr_payload": "ACT-LAB01-007",
+    "creado_en": {
+      "$date": "2026-01-22T13:10:00.000Z"
+    }
+  },
+  {
+    "codigo_activo": "ACT-LAB01-008",
+    "nombre": "Switch Principal Laboratorio",
+    "tipo": "switch",
+    "marca_modelo": "Cisco CBS350-24T",
+    "ubicacion": "Rack Laboratorio 01",
+    "estado": "operativo",
+    "qr_payload": "ACT-LAB01-008",
+    "creado_en": {
+      "$date": "2026-02-03T09:00:00.000Z"
+    }
+  },
+  {
+    "codigo_activo": "ACT-LAB01-009",
+    "nombre": "Switch Aula 201",
+    "tipo": "switch",
+    "marca_modelo": "TP-Link TL-SG1024",
+    "ubicacion": "Rack Aula 201",
+    "estado": "operativo",
+    "qr_payload": "ACT-LAB01-009",
+    "creado_en": {
+      "$date": "2026-02-03T09:10:00.000Z"
+    }
+  },
+  {
+    "codigo_activo": "ACT-LAB01-010",
+    "nombre": "Servidor de Aplicaciones",
+    "tipo": "otro",
+    "marca_modelo": "Dell PowerEdge R250",
+    "ubicacion": "Sala de Servidores",
+    "estado": "operativo",
+    "qr_payload": "ACT-LAB01-010",
+    "creado_en": {
+      "$date": "2026-02-10T12:00:00.000Z"
+    }
+  },
+  {
+    "codigo_activo": "ACT-LAB01-011",
+    "nombre": "Pantalla Interactiva",
+    "tipo": "otro",
+    "marca_modelo": "ViewSonic ViewBoard 65",
+    "ubicacion": "Aula 102",
+    "estado": "operativo",
+    "qr_payload": "ACT-LAB01-011",
+    "creado_en": {
+      "$date": "2026-02-18T15:30:00.000Z"
+    }
+  },
+  {
+    "codigo_activo": "ACT-LAB01-012",
+    "nombre": "Escaner Documental",
+    "tipo": "otro",
+    "marca_modelo": "Fujitsu fi-8150",
+    "ubicacion": "Biblioteca",
+    "estado": "fuera_de_servicio",
+    "qr_payload": "ACT-LAB01-012",
+    "creado_en": {
+      "$date": "2026-02-25T10:40:00.000Z"
+    }
+  }
+]

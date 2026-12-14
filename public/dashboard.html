@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | HelpDesk TI - ESPEU</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>body{background:#f8fafc}.metric-card{min-height:120px}.chart-card{height:100%;min-height:330px}.chart-wrap{height:250px;position:relative}</style>
+</head>
+<body>
+    <div id="navbarContainer"></div>
+    <main class="container py-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+            <div><h1 class="h3 fw-bold mb-1"><i class="bi bi-speedometer2 me-2 text-primary"></i>Dashboard</h1><p class="text-muted small mb-0">Indicadores de tickets, SLA e inventario tecnológico</p></div>
+            <button type="button" class="btn btn-outline-primary" id="btnReloadMetrics"><i class="bi bi-arrow-clockwise me-1"></i>Actualizar</button>
+        </div>
+        <div id="dashboardAlert" class="alert alert-danger d-none" role="alert"></div>
+        <section class="row g-3 mb-4" aria-label="Indicadores principales">
+            <div class="col-sm-6 col-xl-3"><div class="card border-0 shadow-sm metric-card"><div class="card-body"><div class="text-muted small">Tickets registrados</div><div class="display-6 fw-bold" id="totalTickets">—</div></div></div></div>
+            <div class="col-sm-6 col-xl-3"><div class="card border-0 shadow-sm metric-card"><div class="card-body"><div class="text-muted small">Tickets pendientes</div><div class="display-6 fw-bold text-primary" id="openTickets">—</div></div></div></div>
+            <div class="col-sm-6 col-xl-3"><div class="card border-0 shadow-sm metric-card"><div class="card-body"><div class="text-muted small">Activos registrados</div><div class="display-6 fw-bold text-info" id="totalAssets">—</div></div></div></div>
+            <div class="col-sm-6 col-xl-3"><div class="card border-0 shadow-sm metric-card"><div class="card-body"><div class="text-muted small">Cumplimiento SLA</div><div class="display-6 fw-bold text-success" id="slaRate">—</div><div class="small text-muted" id="slaSample"></div></div></div></div>
+        </section>
+        <section class="row g-3">
+            <div class="col-lg-6"><div class="card border-0 shadow-sm chart-card"><div class="card-body"><h2 class="h6 fw-bold">Tickets por estado</h2><div class="chart-wrap"><canvas id="stateChart" aria-label="Gráfico de tickets por estado"></canvas></div></div></div></div>
+            <div class="col-lg-6"><div class="card border-0 shadow-sm chart-card"><div class="card-body"><h2 class="h6 fw-bold">Tickets por prioridad</h2><div class="chart-wrap"><canvas id="priorityChart" aria-label="Gráfico de tickets por prioridad"></canvas></div></div></div></div>
+            <div class="col-lg-8"><div class="card border-0 shadow-sm chart-card"><div class="card-body"><h2 class="h6 fw-bold">Tickets creados por mes</h2><div class="chart-wrap"><canvas id="monthlyChart" aria-label="Gráfico mensual de tickets"></canvas></div></div></div></div>
+            <div class="col-lg-4"><div class="card border-0 shadow-sm chart-card"><div class="card-body"><h2 class="h6 fw-bold">Activos por estado</h2><div class="chart-wrap"><canvas id="assetsChart" aria-label="Gráfico de activos por estado"></canvas></div></div></div></div>
+        </section>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>
