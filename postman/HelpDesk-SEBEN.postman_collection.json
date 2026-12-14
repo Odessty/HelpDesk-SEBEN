@@ -1,0 +1,126 @@
+{
+  "info": {
+    "_postman_id": "ce1efbb4-2a14-4b79-8f0d-77a5831bb3a1",
+    "name": "HelpDesk-SEBEN API",
+    "description": "Flujo de autenticación, tickets, comentarios, dashboard y acta PDF. Ejecutar contra una base de pruebas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8000" },
+    { "key": "token", "value": "" },
+    { "key": "codigoActivo", "value": "ACT-LAB01-001" },
+    { "key": "ticketId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Autenticación",
+      "item": [
+        {
+          "name": "Iniciar sesión",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"email\":\"admin@espeu.edu.ec\",\"password\":\"Espeu2026*\"}", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "{{baseUrl}}/api/auth/login.php", "host": ["{{baseUrl}}"], "path": ["api", "auth", "login.php"] }
+          },
+          "event": [{
+            "listen": "test",
+            "script": {
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Login responde correctamente', function () { pm.response.to.have.status(200); });",
+                "const data = pm.response.json().data;",
+                "pm.expect(data.token).to.be.a('string');",
+                "pm.collectionVariables.set('token', data.token);"
+              ]
+            }
+          }]
+        }
+      ]
+    },
+    {
+      "name": "Activos",
+      "item": [
+        {
+          "name": "Consultar activo de prueba",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/activos/index.php?codigo={{codigoActivo}}", "host": ["{{baseUrl}}"], "path": ["api", "activos", "index.php"], "query": [{ "key": "codigo", "value": "{{codigoActivo}}" }] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Activo encontrado', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().data.activo.codigo_activo).to.eql(pm.collectionVariables.get('codigoActivo')); });"] } }]
+        }
+      ]
+    },
+    {
+      "name": "Tickets",
+      "item": [
+        {
+          "name": "Listar tickets",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/tickets/index.php", "host": ["{{baseUrl}}"], "path": ["api", "tickets", "index.php"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Listado de tickets responde', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().data.tickets).to.be.an('array'); });"] } }]
+        },
+        {
+          "name": "Crear ticket de prueba",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"codigo_activo\":\"{{codigoActivo}}\",\"titulo\":\"Prueba Postman\",\"descripcion\":\"Ticket creado por la colección de pruebas.\",\"prioridad\":\"Media\"}", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "{{baseUrl}}/api/tickets/index.php", "host": ["{{baseUrl}}"], "path": ["api", "tickets", "index.php"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Ticket creado con SLA', function () { pm.response.to.have.status(201); const ticket = pm.response.json().data.ticket; pm.expect(ticket.sla_horas).to.eql(12); pm.collectionVariables.set('ticketId', ticket.id); });"] } }]
+        },
+        {
+          "name": "Agregar comentario al ticket creado",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"mensaje\":\"Comentario de validación desde Postman.\"}", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "{{baseUrl}}/api/tickets/comentarios.php?id={{ticketId}}", "host": ["{{baseUrl}}"], "path": ["api", "tickets", "comentarios.php"], "query": [{ "key": "id", "value": "{{ticketId}}" }] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Comentario agregado', function () { pm.response.to.have.status(201); pm.expect(pm.response.json().data.comentario.mensaje).to.be.a('string'); });"] } }]
+        },
+        {
+          "name": "Actualizar estado del ticket",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\"estado\":\"En Proceso\"}", "options": { "raw": { "language": "json" } } },
+            "url": { "raw": "{{baseUrl}}/api/tickets/index.php?id={{ticketId}}", "host": ["{{baseUrl}}"], "path": ["api", "tickets", "index.php"], "query": [{ "key": "id", "value": "{{ticketId}}" }] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Estado actualizado', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().data.ticket.estado).to.eql('En Proceso'); });"] } }]
+        },
+        {
+          "name": "Descargar acta PDF",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/tickets/acta_pdf.php?id={{ticketId}}", "host": ["{{baseUrl}}"], "path": ["api", "tickets", "acta_pdf.php"], "query": [{ "key": "id", "value": "{{ticketId}}" }] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Acta servida como PDF', function () { pm.response.to.have.status(200); pm.expect(pm.response.headers.get('Content-Type')).to.include('application/pdf'); });"] } }]
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Consultar métricas",
+          "request": {
+            "auth": { "type": "bearer", "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }] },
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/dashboard/metricas.php", "host": ["{{baseUrl}}"], "path": ["api", "dashboard", "metricas.php"] }
+          },
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Dashboard incluye métricas', function () { pm.response.to.have.status(200); pm.expect(pm.response.json().data.resumen).to.have.property('tickets_total'); });"] } }]
+        }
+      ]
+    }
+  ]
+}
