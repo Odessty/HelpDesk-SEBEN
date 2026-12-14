@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Activos TI | HelpDesk TI - ESPEU</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8fafc;
+        }
+        .qr-label-card {
+            border: 2px dashed #0f172a;
+            border-radius: 0.75rem;
+            padding: 1.25rem;
+            background: #ffffff;
+            max-width: 340px;
+            margin: 0 auto;
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #qrPrintArea, #qrPrintArea * {
+                visibility: visible;
+            }
+            #qrPrintArea {
+                position: fixed;
+                left: 50%;
+                top: 24px;
+                transform: translateX(-50%);
+                border: 2px solid #000 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="navbarContainer"></div>
+
+    <main class="container py-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+            <div>
+                <h1 class="h3 fw-bold mb-1">
+                    <i class="bi bi-pc-display me-2 text-primary"></i>Gestión de Activos TI
+                    <span id="totalActivosBadge" class="badge text-bg-secondary fs-6 ms-2">0</span>
+                </h1>
+                <p class="text-muted small mb-0">Inventario tecnológico ESPEU y generación de etiquetas con código QR</p>
+            </div>
+            <button type="button" id="btnNuevoActivo" class="btn btn-primary">
+                <i class="bi bi-plus-circle me-1"></i>Nuevo Activo
+            </button>
+        </div>
+
+        <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+                <div class="row g-3 align-items-end">
+                    <div class="col-md-5">
+                        <label for="searchInput" class="form-label small fw-medium mb-1">Buscar</label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-search"></i></span>
+                            <input type="text" id="searchInput" class="form-control" placeholder="Código, equipo, marca o ubicación...">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="filterTipo" class="form-label small fw-medium mb-1">Tipo</label>
+                        <select id="filterTipo" class="form-select">
+                            <option value="">Todos los tipos</option>
+                            <option value="laptop">Laptop</option>
+                            <option value="proyector">Proyector</option>
+                            <option value="impresora">Impresora</option>
+                            <option value="switch">Switch</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label for="filterEstado" class="form-label small fw-medium mb-1">Estado</label>
+                        <select id="filterEstado" class="form-select">
+                            <option value="">Todos</option>
+                            <option value="operativo">Operativo</option>
+                            <option value="en_mantenimiento">En Mantenimiento</option>
+                            <option value="fuera_de_servicio">Fuera de Servicio</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 d-grid">
+                        <button type="button" id="btnClearFilters" class="btn btn-outline-secondary">
+                            <i class="bi bi-x-circle me-1"></i>Limpiar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="pageAlert" class="alert alert-danger d-none" role="alert"></div>
+
+        <div class="card border-0 shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Código</th>
+                            <th>Equipo</th>
+                            <th>Tipo</th>
+                            <th>Marca / Modelo</th>
+                            <th>Ubicación</th>
+                            <th>Estado</th>
+                            <th class="text-end">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="activosTableBody">
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">Cargando activos...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal Crear / Editar Activo -->
+    <div class="modal fade" id="activoModal" tabindex="-1" aria-labelledby="activoModalTitle" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5 fw-semibold" id="activoModalTitle">Nuevo Activo</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <form id="activoForm" novalidate>
+                    <div class="modal-body">
+                        <div id="modalAlert" class="alert alert-danger d-none py-2 small" role="alert"></div>
+                        <input type="hidden" id="activoId">
+
+                        <div class="mb-3">
+                            <label for="codigo_activo" class="form-label fw-medium">Código del Activo</label>
+                            <input type="text" class="form-control text-uppercase" id="codigo_activo" placeholder="ACT-LAB01-045" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label fw-medium">Nombre del Equipo</label>
+                            <input type="text" class="form-control" id="nombre" placeholder="Proyector Aula 204" required>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="tipo" class="form-label fw-medium">Tipo</label>
+                                <select class="form-select" id="tipo" required>
+                                    <option value="laptop">Laptop</option>
+                                    <option value="proyector">Proyector</option>
+                                    <option value="impresora">Impresora</option>
+                                    <option value="switch">Switch</option>
+                                    <option value="otro">Otro</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="estado" class="form-label fw-medium">Estado</label>
+                                <select class="form-select" id="estado" required>
+                                    <option value="operativo">Operativo</option>
+                                    <option value="en_mantenimiento">En Mantenimiento</option>
+                                    <option value="fuera_de_servicio">Fuera de Servicio</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="marca_modelo" class="form-label fw-medium">Marca / Modelo</label>
+                            <input type="text" class="form-control" id="marca_modelo" placeholder="Epson PowerLite E20" required>
+                        </div>
+                        <div class="mb-1">
+                            <label for="ubicacion" class="form-label fw-medium">Ubicación</label>
+                            <input type="text" class="form-control" id="ubicacion" placeholder="Laboratorio 01 - Bloque B" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary" id="btnSaveActivo">Guardar Activo</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Etiqueta QR -->
+    <div class="modal fade" id="qrModal" tabindex="-1" aria-labelledby="qrModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5 fw-semibold" id="qrModalLabel">Etiqueta QR del Activo</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div id="qrPrintArea" class="qr-label-card mb-3">
+                        <div class="fw-bold text-uppercase small text-primary mb-1">ESPEU — Soporte Técnico TI</div>
+                        <img id="qrImage" src="" alt="Código QR del activo" class="img-fluid my-2" style="max-width: 220px;">
+                        <div id="qrCodigoText" class="fw-bold fs-5 text-dark"></div>
+                        <div id="qrNombreText" class="small text-secondary"></div>
+                        <div id="qrUbicacionText" class="small text-muted"></div>
+                        <div id="qrPayloadText" class="text-muted mt-2 text-break" style="font-size: 0.72rem;"></div>
+                    </div>
+
+                    <div class="form-check form-switch d-inline-flex align-items-center gap-2 mb-3">
+                        <input class="form-check-input" type="checkbox" role="switch" id="qrModeUrl">
+                        <label class="form-check-label small" for="qrModeUrl">Codificar URL directa al escáner móvil</label>
+                    </div>
+
+                    <div class="d-flex justify-content-center gap-2">
+                        <a id="btnDownloadQr" class="btn btn-outline-secondary" download="QR_ACTIVO.png" href="#">
+                            <i class="bi bi-download me-1"></i>Descargar PNG
+                        </a>
+                        <button type="button" id="btnPrintQr" class="btn btn-primary">
+                            <i class="bi bi-printer me-1"></i>Imprimir Etiqueta
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/activos.js"></script>
+</body>
+</html>
